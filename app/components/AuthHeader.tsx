@@ -16,7 +16,9 @@ export function AuthHeader() {
     supabase.auth.getUser().then(({ data: { user } }) => setUser(user));
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, user) => setUser(user));
+    } = supabase.auth.onAuthStateChange((_event, session) =>
+      setUser(session?.user ?? null),
+    );
     return () => subscription.unsubscribe();
   }, []);
 
